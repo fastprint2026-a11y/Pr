@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Binance Scanner — Fixed (Client-only)</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Binance Futures Scanner — Fixed</h1>
+      <p class="wm"><a href="https://wa.me/6285231176597" target="_blank">Create by ZAIN.NET — WA:085231176597</a></p>
+    </header>
+
+    <section class="controls card">
+      <label>Timeframe
+        <select id="interval"><option>15m</option><option>30m</option><option selected>1h</option><option>4h</option><option>1d</option><option>1w</option></select>
+      </label>
+      <label>Top N (ambil paling aktif) <input id="topN" type="number" value="500" min="50" max="1000"/></label>
+      <label>Ambil hasil (take) <input id="take" type="number" value="40" min="1" max="200"/></label>
+      <label>Jumlah candle <input id="limit" type="number" value="300" min="50" max="1000"/></label>
+      <label>Concurrency <input id="concurrency" type="number" value="15" min="1" max="50"/></label>
+      <label><input type="checkbox" id="useProxy" checked/> Gunakan proxy CORS (direkomendasikan jika muncul error)</label>
+      <div class="btns">
+        <button id="start">Scan Sekarang</button>
+        <button id="stop" class="muted">Stop</button>
+        <button id="exportCsv">Export CSV</button>
+      </div>
+      <div id="status">Status: Ready</div>
+    </section>
+
+    <section class="results card">
+      <h2>Hasil Scan</h2>
+      <div class="table-wrap">
+        <table id="tbl">
+          <thead><tr><th>#</th><th>Symbol</th><th>Harga</th><th>24h%</th><th>Signal</th><th>Score</th><th>Entry</th><th>SL</th><th>TP1</th><th>TP2</th><th>TP3</th><th>Aksi</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <pre id="explain" class="explain">Klik baris atau tombol "Keterangan" untuk melihat penjelasan 100+ kata dan tombol "Money" untuk Entry/SL/TP.</pre>
+    </section>
+
+    <section class="logs card">
+      <h3>Logs</h3>
+      <pre id="logs">-</pre>
+    </section>
+
+    <footer>Client-only • Jika muncul "Failed to fetch" aktifkan opsi "Gunakan proxy CORS" dan turunkan concurrency.</footer>
+  </div>
+
+  <!-- Modal Keterangan -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">✕</button>
+      <h3 id="modalTitle">Keterangan</h3>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal Money Management -->
+  <div id="mmModal" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="mmClose">✕</button>
+      <h3 id="mmTitle">Money Management</h3>
+      <div id="mmBody" class="modal-body"></div>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
